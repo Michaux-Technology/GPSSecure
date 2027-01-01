@@ -1,0 +1,30 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.gpssecure'
+version = '1.0.0'
+
+android {
+  namespace "com.gpssecure.car"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+  testOptions {
+    unitTests.includeAndroidResources = true
+  }
+}
+
+dependencies {
+  implementation 'androidx.car.app:app:1.8.0'
+  implementation 'androidx.car.app:app-projected:1.8.0'
+  // Même bibliothèque de carte que l'application (version fixée par maplibre-react-native).
+  implementation 'org.maplibre.gl:android-sdk-opengl:13.6.1'
+
+  testImplementation 'androidx.car.app:app-testing:1.8.0'
+  testImplementation 'org.robolectric:robolectric:4.16'
+  testImplementation 'junit:junit:4.13.2'
+  testImplementation 'androidx.test:core:1.7.0'
+}
